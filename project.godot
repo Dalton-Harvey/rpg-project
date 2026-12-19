@@ -11,7 +11,6 @@ config_version=5
 [application]
 
 config/name="rpg project"
-run/main_scene="uid://jpnk8r8qie2r"
 config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 
 [display]
@@ -29,28 +28,7 @@ common/auto_focus_strategy=1
 
 [input]
 
-move_left={
-"deadzone": 0.2,
-"events": [Object(InputEventKey,
-"resource_local_to_scene": false,
-"resource_name": "",
-"device": 16,
-"window_id": 0,
-"alt_pressed": false,
-"shift_pressed": false,
-"ctrl_pressed": false,
-"meta_pressed": false,
-"pressed": false,
-"keycode": 0,
-"physical_keycode": 65,
-"key_label": 0,
-"unicode": 0,
-"location": 0,
-"echo": false,
-"script": null
-)]
-}
-move_right={
+jump={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -63,15 +41,15 @@ move_right={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 68,
+"physical_keycode": 32,
 "key_label": 0,
-"unicode": 100,
+"unicode": 32,
 "location": 0,
 "echo": false,
 "script": null
 )]
 }
-move_forward={
+forward={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -92,7 +70,7 @@ move_forward={
 "script": null
 )]
 }
-move_back={
+backward={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -113,7 +91,7 @@ move_back={
 "script": null
 )]
 }
-jump={
+left={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
@@ -126,9 +104,93 @@ jump={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 32,
+"physical_keycode": 65,
 "key_label": 0,
-"unicode": 32,
+"unicode": 97,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 68,
+"key_label": 0,
+"unicode": 100,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+crouch={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194326,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+sprint={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194325,
+"key_label": 0,
+"unicode": 0,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+cancel={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194305,
+"key_label": 0,
+"unicode": 0,
 "location": 0,
 "echo": false,
 "script": null
