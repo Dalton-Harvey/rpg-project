@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://rxlq7l8nqing"]
+
+[ext_resource type="Script" uid="uid://oa7dgktgni5u" path="res://player/Player.cs" id="1_ulp21"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bwuab"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_if3uh"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_wk6n2"]
+radius = 0.11
+height = 0.185
+
+[node name="Player" type="CharacterBody3D" unique_id=1214759604]
+script = ExtResource("1_ulp21")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2105629706]
+shape = SubResource("CapsuleShape3D_bwuab")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1771920678]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot" unique_id=1933328517]
+mesh = SubResource("CapsuleMesh_if3uh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pivot" unique_id=1471658272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0843178, 0.46897233, -0.48089498)
+mesh = SubResource("SphereMesh_wk6n2")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pivot" unique_id=880469831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2069701, 0.46897233, -0.48089498)
+mesh = SubResource("SphereMesh_wk6n2")
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=1292452718]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1370736247]
+transform = Transform3D(1, 0, 0, 0, 0.9099613, 0.41469324, 0, -0.41469324, 0.9099613, -0.003540039, 1.9716797, 2.8114777)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1504283519]
