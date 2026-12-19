@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cismkcr7mdrob"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0esb6"]
+size = Vector3(50, 0.259, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcygw"]
+size = Vector3(50, 0.259, 50)
+
+[node name="JohnBox" type="Node3D" unique_id=1261998854]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=419392475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0032129, -0.18014574, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1634405515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8413086, 0.18936157, 0)
+shape = SubResource("BoxShape3D_0esb6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1148012732]
+transform = Transform3D(0.9999995, 0.0010661372, 0, -0.0010661372, 0.9999995, 0, 0, 0, 1, 0.8413086, 0.18936157, 0)
+mesh = SubResource("BoxMesh_mcygw")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1899077540]
+transform = Transform3D(0.9134666, -0.1619419, 0.37330106, 0, 0.9173959, 0.39797592, -0.40691382, -0.3635377, 0.8380105, 1.8060794, 1.5883974, 3.9320996)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=556388438]
+transform = Transform3D(-0.33582813, -0.2903682, 0.89605, 0.93679076, -0.0037887807, 0.3498695, -0.09819614, 0.9569074, 0.27328667, 1.3392193, 1.3148189, 1.0728834)
+light_color = Color(0.43426454, 0.3633505, 0.08274896, 1)
+light_energy = 9.631

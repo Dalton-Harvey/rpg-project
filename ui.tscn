@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b1k7hdtcgm7vq"]
+
+[ext_resource type="Script" uid="uid://c4kl7w6kb2p1e" path="res://UI.cs" id="1_fyqef"]
+
+[node name="UI" type="Control" unique_id=1599786148]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fyqef")
+
+[node name="JohnButton" type="Button" parent="." unique_id=2050416342]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 68.0
+offset_right = 320.0
+offset_bottom = 152.0
+text = "HELLO"
+
+[connection signal="pressed" from="JohnButton" to="." method="JohnPressed"]
