@@ -68,22 +68,22 @@ public partial class Player : CharacterBody3D
 	{
 		var direction = Vector3.Zero;
 
-		if(Input.IsActionPressed("move_right"))
+		if(Input.IsActionPressed("right"))
 		{
 			direction.X += 1.0f;
 		}
 
-		if(Input.IsActionPressed("move_left"))
+		if(Input.IsActionPressed("left"))
 		{
 			direction.X -= 1.0f;
 		}
 
-		if(Input.IsActionPressed("move_back"))
+		if(Input.IsActionPressed("backward"))
 		{
 			direction.Z += 1.0f;
 		}
 
-		if(Input.IsActionPressed("move_forward"))
+		if(Input.IsActionPressed("forward"))
 		{
 			direction.Z -= 1.0f;
 		}
