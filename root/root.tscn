@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://jpnk8r8qie2r"]
+
+[ext_resource type="PackedScene" uid="uid://dil1n7kf7bfi0" path="res://test_floor/test_floor.tscn" id="1_1xv2g"]
+[ext_resource type="PackedScene" uid="uid://rxlq7l8nqing" path="res://player/Player.tscn" id="2_j4b2l"]
+
+[node name="Node3D" type="Node3D" unique_id=365311993]
+
+[node name="TestFloor" parent="." unique_id=343420591 instance=ExtResource("1_1xv2g")]
+
+[node name="Player" parent="." unique_id=1214759604 instance=ExtResource("2_j4b2l")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=241109843]
+transform = Transform3D(1, 0, 0, 0, 0.32556814, 0.94551855, 0, -0.94551855, 0.32556814, 0, 4.616172, 0)

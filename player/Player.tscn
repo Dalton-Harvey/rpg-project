@@ -11,7 +11,9 @@ radius = 0.11
 height = 0.185
 
 [node name="Player" type="CharacterBody3D" unique_id=1214759604]
+collision_layer = 2
 script = ExtResource("1_ulp21")
+Speed = 14
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2105629706]
 shape = SubResource("CapsuleShape3D_bwuab")
