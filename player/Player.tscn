@@ -10,30 +10,32 @@
 radius = 0.11
 height = 0.185
 
-[node name="Player" type="CharacterBody3D" unique_id=1214759604]
+[node name="Player" type="CharacterBody3D" unique_id=1214759604 node_paths=PackedStringArray("_cameraPivot", "_cameraSpringArm", "_modelPivot")]
 collision_layer = 2
 script = ExtResource("1_ulp21")
-Speed = 14
+_cameraPivot = NodePath("CameraPivot")
+_cameraSpringArm = NodePath("CameraPivot/SpringArm3D")
+_modelPivot = NodePath("ModelPivot")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2105629706]
 shape = SubResource("CapsuleShape3D_bwuab")
 
-[node name="Pivot" type="Node3D" parent="." unique_id=1771920678]
+[node name="ModelPivot" type="Node3D" parent="." unique_id=1771920678]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot" unique_id=1933328517]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ModelPivot" unique_id=1933328517]
 mesh = SubResource("CapsuleMesh_if3uh")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Pivot" unique_id=1471658272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0843178, 0.46897233, -0.48089498)
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ModelPivot" unique_id=1471658272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.5, -0.5)
 mesh = SubResource("SphereMesh_wk6n2")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Pivot" unique_id=880469831]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2069701, 0.46897233, -0.48089498)
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="ModelPivot" unique_id=880469831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.5, -0.5)
 mesh = SubResource("SphereMesh_wk6n2")
 
-[node name="CameraPivot" type="Marker3D" parent="." unique_id=1292452718]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1377228276]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=1370736247]
-transform = Transform3D(1, 0, 0, 0, 0.9099613, 0.41469324, 0, -0.41469324, 0.9099613, -0.003540039, 1.9716797, 2.8114777)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.25, 1)
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1504283519]

@@ -1,110 +1,96 @@
 using Godot;
 
-public partial class Player : CharacterBody3D
-{
-    //Player Movement Vars
-	[Export]
-	public int Speed { get; set; } = 5;
+public partial class Player : CharacterBody3D {
+    [ExportGroup("Movement")]
+    [Export] private float _speed = 8;
+    [Export] private float _jumpVelocity = 4;
+    [Export] private float _turnSpeed = 8;
 
-	[Export]
-	public int FallAcceleration { get; set; } = 75;
+    [ExportGroup("Camera")]
+    [Export] private float _mouseSensitivity = 0.25f;
+    [Export] private float _lookDownPitchLimit = 60;
+    [Export] private float _lookUpPitchLimit = 70;
+    [Export] private float _cameraSmoothingRate = 20;
 
-	private Vector3 _targetVelocity = Vector3.Zero;
+    [ExportGroup("Node References")]
+    [Export] private Node3D _cameraPivot;
+    [Export] private SpringArm3D _cameraSpringArm;
+    [Export] private Node3D _modelPivot;
 
-    //Player Camera Vars
-    [Export]
-    public float MouseSensitivy = 0.5f;
-    
-    private float TwistInput = 0.0f;
-    private float PitchInput = 0.0f;
+    private float _targetYaw;
+    private float _targetPitch;
 
-    private Node3D _cameraPivot;
-
-    public override void _Ready()
-    {
-        _cameraPivot = GetNode<Node3D>("CameraPivot");
-
+    public override void _Ready() {
         Input.MouseMode = Input.MouseModeEnum.Captured;
-
-        var springArm = GetNode<SpringArm3D>("CameraPivot/SpringArm3D");
-
-        springArm.AddExcludedObject(GetRid());
+        _cameraSpringArm.AddExcludedObject(GetRid());
     }
-    
-    public override void _UnhandledInput(InputEvent @event)
-    {
-        if(@event is InputEventMouseMotion mouseMotion && Input.MouseMode == Input.MouseModeEnum.Captured)
-        {
-            Vector3 rotation = _cameraPivot.Rotation;
 
-            PitchInput -= mouseMotion.Relative.Y * MouseSensitivy;
-            TwistInput -= mouseMotion.Relative.X * MouseSensitivy;
-            
-            PitchInput = Mathf.Clamp(
-                PitchInput,
-                -80,
-                80
+    public override void _UnhandledInput(InputEvent @event) {
+        if (@event is InputEventMouseMotion mouseMotion && Input.MouseMode == Input.MouseModeEnum.Captured) {
+            _targetPitch -= mouseMotion.Relative.Y * _mouseSensitivity;
+            _targetYaw -= mouseMotion.Relative.X * _mouseSensitivity;
+
+            _targetPitch = Mathf.Clamp(
+                _targetPitch,
+                -_lookDownPitchLimit,
+                _lookUpPitchLimit
             );
-
         }
 
-        if(@event.IsActionPressed("ui_cancel"))
-        {
+        if (@event is InputEventMouseButton { Pressed: true } && Input.MouseMode == Input.MouseModeEnum.Visible) {
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+            GetViewport().SetInputAsHandled();
+        }
+
+        if (@event.IsActionPressed("cancel")) {
             Input.MouseMode = Input.MouseModeEnum.Visible;
         }
     }
 
-    public override void _Process(double delta)
-    {
-        Quaternion current_q = _cameraPivot.Basis.GetRotationQuaternion();
-        Quaternion twist_q = new Quaternion(Vector3.Up, Mathf.DegToRad(TwistInput));
-        Quaternion pitch_q = new Quaternion(Vector3.Right, Mathf.DegToRad(PitchInput));
-        Quaternion smoothed_q = current_q.Slerp(twist_q * pitch_q, (float)(delta * 20.0));
-        _cameraPivot.Basis = new Basis(smoothed_q);
+    public override void _Process(double delta) {
+        Quaternion currentRotation = _cameraPivot.Basis.GetRotationQuaternion();
+        Quaternion yawRotation = new Quaternion(Vector3.Up, Mathf.DegToRad(_targetYaw));
+        Quaternion pitchRotation = new Quaternion(Vector3.Right, Mathf.DegToRad(_targetPitch));
+        float weight = 1f - Mathf.Exp(-_cameraSmoothingRate * (float)delta);
+        Quaternion smoothedRotation = currentRotation.Slerp(yawRotation * pitchRotation, weight);
+
+        _cameraPivot.Basis = new Basis(smoothedRotation);
     }
 
-	public override void _PhysicsProcess(double delta)
-	{
-		var direction = Vector3.Zero;
+    private void RotateModelTowardDirection(Vector3 direction, float delta) {
+        if (direction == Vector3.Zero)
+            return;
 
-		if(Input.IsActionPressed("right"))
-		{
-			direction.X += 1.0f;
-		}
+        float currentYaw = _modelPivot.Rotation.Y;
+        float targetYaw = Mathf.Atan2(-direction.X, -direction.Z);
+        float newYaw = Mathf.RotateToward(
+            currentYaw,
+            targetYaw,
+            _turnSpeed * delta
+        );
 
-		if(Input.IsActionPressed("left"))
-		{
-			direction.X -= 1.0f;
-		}
+        _modelPivot.Rotation = new Vector3(0, newYaw, 0);
+    }
 
-		if(Input.IsActionPressed("backward"))
-		{
-			direction.Z += 1.0f;
-		}
+    public override void _PhysicsProcess(double delta) {
+        Vector2 input = Input.GetVector("left", "right", "forward", "backward");
 
-		if(Input.IsActionPressed("forward"))
-		{
-			direction.Z -= 1.0f;
-		}
+        float yaw = _cameraPivot.Rotation.Y;
+        Vector3 direction = new Vector3(input.X, 0, input.Y).Rotated(Vector3.Up, yaw);
 
-		if(direction != Vector3.Zero)
-		{
-			direction = direction.Normalized();
+        Vector3 velocity = Velocity;
+        velocity.X = direction.X * _speed;
+        velocity.Z = direction.Z * _speed;
 
-			GetNode<Node3D>("Pivot").Basis = Basis.LookingAt(direction);
-		}
+        if (!IsOnFloor()) { // Fall
+            velocity += GetGravity() * (float)delta;
+        } else if (Input.IsActionJustPressed("jump")) { // Jump
+            velocity.Y = _jumpVelocity;
+        }
 
+        Velocity = velocity;
 
-		_targetVelocity.X = direction.X * Speed;
-		_targetVelocity.Z = direction.Z * Speed;
-
-		if(!IsOnFloor())
-		{
-			_targetVelocity.Y -= FallAcceleration * (float)delta;
-		}
-
-		Velocity = _targetVelocity;
-		MoveAndSlide();
-	}
-
+        RotateModelTowardDirection(direction, (float)delta);
+        MoveAndSlide();
+    }
 }
