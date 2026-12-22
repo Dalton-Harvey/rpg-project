@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d48bjv7dai7l"]
+
+[node name="Chat" type="Control" unique_id=210493650]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ChatColumn" type="GridContainer" parent="." unique_id=920946835]
+layout_mode = 0
+offset_right = 314.0
+offset_bottom = 210.0
+
+[node name="ExampleMessage1" type="Label" parent="ChatColumn" unique_id=831263540]
+layout_mode = 2
+text = "Big John: Wassup"
+
+[node name="ExampleMessage2" type="Label" parent="ChatColumn" unique_id=2009369978]
+layout_mode = 2
+text = "Little John: Wassup"
