@@ -47,7 +47,7 @@ public partial class Player : CharacterBody3D {
         }
     }
 
-    public override void _Process(double delta) {
+    private void RotateCameraTowardMouse(float delta) {
         Quaternion currentRotation = _cameraPivot.Basis.GetRotationQuaternion();
         Quaternion yawRotation = new Quaternion(Vector3.Up, Mathf.DegToRad(_targetYaw));
         Quaternion pitchRotation = new Quaternion(Vector3.Right, Mathf.DegToRad(_targetPitch));
@@ -90,6 +90,7 @@ public partial class Player : CharacterBody3D {
 
         Velocity = velocity;
 
+        RotateCameraTowardMouse((float)delta);
         RotateModelTowardDirection(direction, (float)delta);
         MoveAndSlide();
     }
