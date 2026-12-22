@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://brlqsol6gtj2o"]
+
+[node name="TitleScreen" type="Control" unique_id=1983576981]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=647671847]
+layout_mode = 0
+offset_left = 325.0
+offset_top = 100.0
+offset_right = 825.0
+offset_bottom = 250.0
+text = "RPG PROJECT!!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+
+[node name="Buttons" type="Control" parent="." unique_id=1649719185]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="Buttons" unique_id=643386566]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 400.0
+offset_right = 360.0
+offset_bottom = 490.0
+text = "Start"
+
+[node name="Join" type="Button" parent="Buttons" unique_id=2041592710]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 400.0
+offset_right = 660.0
+offset_bottom = 490.0
+text = "Join"
+
+[node name="Quit" type="Button" parent="Buttons" unique_id=672058846]
+layout_mode = 0
+offset_left = 800.0
+offset_top = 400.0
+offset_right = 960.0
+offset_bottom = 490.0
+text = "Quit"
