@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dtj6ndils6h2l"]
+
+[node name="SettingsScreen" type="Control" unique_id=409033698]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MouseSensitivityLabel" type="Label" parent="." unique_id=2030847722]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 94.0
+offset_right = 467.0
+offset_bottom = 118.0
+text = "Mouse Sensitivity"
+vertical_alignment = 2
+
+[node name="MouseSensitivitySlider" type="HSlider" parent="." unique_id=1331327564]
+layout_mode = 0
+offset_left = 319.0
+offset_top = 116.0
+offset_right = 780.0
+offset_bottom = 149.0
+max_value = 1.0
+step = 0.01
+value = 0.5
+tick_count = 5
+ticks_on_borders = true
